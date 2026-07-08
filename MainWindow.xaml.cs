@@ -294,8 +294,8 @@ public partial class MainWindow : Window
     {
         try
         {
-            _printer.PrintKitchenTicket(order);
             _printer.PrintCustomerTicket(order);
+            _printer.PrintKitchenTicket(order);
             return true;
         }
         catch (Exception ex)
@@ -314,7 +314,7 @@ public partial class MainWindow : Window
     {
         var today = DateTime.Today;
         var countToday = _db.Orders.Count(o => o.CreatedAt.Date == today);
-        return $"P-{today:yyMMdd}-{(countToday + 1):0000}";
+        return $"{(countToday + 1):000000}";
     }
 
     // ---------------- HISTORY ----------------

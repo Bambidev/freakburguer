@@ -4,3 +4,6 @@
 [24/6/2026 14:23:14] NotSupportedException: No data is available for encoding 850. For information on defining a custom encoding, see the documentation for the Encoding.RegisterProvider method.
 [24/6/2026 14:26:47] NotSupportedException: No data is available for encoding 850. For information on defining a custom encoding, see the documentation for the Encoding.RegisterProvider method.
 [24/6/2026 14:35:20] NotSupportedException: No data is available for encoding 850. For information on defining a custom encoding, see the documentation for the Encoding.RegisterProvider method.
+[29/06/2026 10:21:03 a. m.] NotSupportedException: No data is available for encoding 850. For information on defining a custom encoding, see the documentation for the Encoding.RegisterProvider method.
+[08/07/2026 10:38:24 a. m.] ArgumentException: 'IBM860' is not a supported encoding name. For information on defining a custom encoding, see the documentation for the Encoding.RegisterProvider method. (Parameter 'name')
+[08/07/2026 10:40:22 a. m.] ArgumentException: 'IBM860' is not a supported encoding name. For information on defining a custom encoding, see the documentation for the Encoding.RegisterProvider method. (Parameter 'name')
