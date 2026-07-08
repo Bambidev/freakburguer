@@ -7,7 +7,7 @@ public static class PrinterSettings
 {
     public const string PrinterName = "XP-76C";
 
-    public const string ShopName = "FREAK BURGUER";
+    public const string ShopName = "FREAK BURGER";
 }
 
 public class ThermalPrinterService
