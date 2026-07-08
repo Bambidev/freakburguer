@@ -20,7 +20,6 @@ public partial class MainWindow : Window
     private readonly AppDbContext _db = new();
     private readonly ObservableCollection<CartLine> _cart = new();
     private readonly ThermalPrinterService _printer = new();
-    private bool _suppressNoteEvent;
     private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromSeconds(30) };
 
     // Cache de variantes por ItemId
@@ -189,9 +188,6 @@ public partial class MainWindow : Window
 
     private void CartGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        _suppressNoteEvent = true;
-        NoteBox.Text = SelectedLine?.Note ?? string.Empty;
-        _suppressNoteEvent = false;
         LoadVariantsForSelectedLine();
     }
 
@@ -209,12 +205,6 @@ public partial class MainWindow : Window
             Name = v.Name,
             IsSelected = SelectedLine.SelectedVariantIds.Contains(v.Id)
         }).ToList();
-    }
-
-    private void NoteBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (_suppressNoteEvent) return;
-        if (SelectedLine != null) SelectedLine.Note = NoteBox.Text;
     }
 
     private void Variant_Changed(object sender, RoutedEventArgs e)
@@ -279,7 +269,6 @@ public partial class MainWindow : Window
 
         _cart.Clear();
         CustomerNameBox.Clear();
-        NoteBox.Clear();
         LoadHistory();
     }
 
